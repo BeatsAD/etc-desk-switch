@@ -1,0 +1,28 @@
+# macOS & build outputs
+build/
+.build/
+*.app/
+*.dSYM/
+*.zip
+*.tar.gz
+*.dmg
+
+# OS & editors
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Python (Windows reference prototype)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+*.spec
+
+# Local logs & user configs
+logs/
+*.log
+config.json
+*-log-*.txt
