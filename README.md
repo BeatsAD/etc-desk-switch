@@ -19,7 +19,7 @@
 > - 使用本仓库内容所产生的一切法律、财产与安全责任由使用者自行承担。
 
 <p align="center">
-  <img src="assets/cover-3x4.png" alt="ETC 桌面开关封面" width="380" />
+  <img src="assets/hero-banner.png" alt="ETC 桌面开关横版封面" width="100%" />
 </p>
 
 ---
@@ -51,6 +51,12 @@
 1. **背面防拆按压开关必须保持压紧**：正常贴装时外壳顶柱会压住防拆键；裸板弹起状态下，很多固件会限制蓝牙开启。
 2. **1 秒内快速双击侧键 2 下**：单按通常只用于电量提示，不会开启蓝牙广播；快速双击后听到“滴”一声、蓝灯亮起，设备才会发出约 **30 秒**的 `GV_BT_WX`（服务 `FEE7`）低功耗蓝牙广播，随后自动深度休眠。
 
+<p align="center">
+  <img src="assets/hardware-teardown.jpg" alt="OBU6518 主板正反面硬件结构标注" width="92%" />
+  <br />
+  <sub>实拍主板正反面结构参考：标注了 Type-C 接口、疑似蓝牙芯片（YC1021）、疑似蜂鸣器、外壳侧键、中央防拆检测开关与内置电池位置（芯片型号以具体批次实物为准）。</sub>
+</p>
+
 ### 2. 独立工具 `ETCInspector` 的只读探测流程
 
 ```mermaid
@@ -81,13 +87,28 @@ open "build/ETC 连通与信息读取.app"
 
 在确认设备每次双击都能稳定广播 `GV_BT_WX` 后，我们用纯原生 SwiftUI + AppKit + CoreBluetooth + CoreAudio 写成了日常可贴在桌底或摆在桌边的菜单栏工具。
 
-<p align="center">
-  <img src="assets/ui-popover-dark.png" alt="ETC 桌面开关暗色菜单栏面板" width="290" />
-  &nbsp;&nbsp;
-  <img src="assets/ui-settings-shortcut.png" alt="快捷键多方案设置页" width="290" />
-  &nbsp;&nbsp;
-  <img src="assets/ui-settings-note.png" alt="打卡模板与规则配置页" width="290" />
-</p>
+<table align="center" width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/ui-popover-dark.png" alt="ETC 桌面开关暗色菜单栏面板" height="360" /><br />
+      <sub><strong>菜单栏主面板</strong>（3 模式铺满 · 融合控制卡片）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ui-settings-shortcut.png" alt="快捷键多方案设置页" height="360" /><br />
+      <sub><strong>快捷键多方案设置</strong>（锁屏 · 静音 · 隐藏应用）</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/ui-settings-note.png" alt="打卡模板与规则配置页" height="360" /><br />
+      <sub><strong>Markdown 打卡与模板设置</strong>（自定义行格式）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ui-settings-reminder.png" alt="打卡规则与漏卡提醒设置页" height="360" /><br />
+      <sub><strong>打卡规则与漏卡提醒</strong>（系统通知 · Webhook）</sub>
+    </td>
+  </tr>
+</table>
 
 ### 核心功能
 

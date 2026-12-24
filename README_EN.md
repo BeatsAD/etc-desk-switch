@@ -19,7 +19,7 @@
 > - Users assume full legal and safety responsibility for how they use this project.
 
 <p align="center">
-  <img src="assets/cover-3x4.png" alt="ETC Desk Switch Cover" width="380" />
+  <img src="assets/hero-banner.png" alt="ETC Desk Switch Widescreen Hero Banner" width="100%" />
 </p>
 
 ---
@@ -46,6 +46,12 @@ Many hidden OBUs have a USB-C port for emergency charging only (no serial device
 1. **Keep the rear tamper switch pressed** (firmware may inhibit BLE when unmounted).
 2. **Double-click the side button within 1 second** — the buzzer beeps, the blue LED turns on, and the unit advertises `GV_BT_WX` (service `FEE7`) for ~30 seconds before returning to deep sleep.
 
+<p align="center">
+  <img src="assets/hardware-teardown.jpg" alt="OBU6518 PCB teardown diagram" width="92%" />
+  <br />
+  <sub>PCB layout reference highlighting the USB-C port, suspected BLE chip (YC1021), buzzer, side button, center tamper switch, and internal battery.</sub>
+</p>
+
 [`tools/etc-ble-inspector/`](tools/etc-ble-inspector/) provides a standalone macOS app (`ETCInspector.swift`) featuring:
 - 10s ambient baseline + 50s wake-up differential BLE scan;
 - Full GATT service discovery (`1800`, `180A`, `180F`);
@@ -59,13 +65,28 @@ open "build/ETC 连通与信息读取.app"
 
 ## 2. macOS App: ETC Desk Switch
 
-<p align="center">
-  <img src="assets/ui-popover-dark.png" alt="Menu bar popover (Dark)" width="290" />
-  &nbsp;&nbsp;
-  <img src="assets/ui-settings-shortcut.png" alt="Shortcut profiles settings" width="290" />
-  &nbsp;&nbsp;
-  <img src="assets/ui-settings-note.png" alt="Check-in rules settings" width="290" />
-</p>
+<table align="center" width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/ui-popover-dark.png" alt="Menu bar popover (Dark)" height="360" /><br />
+      <sub><strong>Menu Bar Popover</strong> (Full-width 3-mode switch)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ui-settings-shortcut.png" alt="Shortcut profiles settings" height="360" /><br />
+      <sub><strong>Shortcut Profiles</strong> (Lock · Mute · Hide Apps)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/ui-settings-note.png" alt="Markdown check-in template settings" height="360" /><br />
+      <sub><strong>Markdown Check-In</strong> (Custom template &amp; path)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ui-settings-reminder.png" alt="Check-in rules and missed reminders" height="360" /><br />
+      <sub><strong>Rules &amp; Reminders</strong> (Notifications · Webhook)</sub>
+    </td>
+  </tr>
+</table>
 
 - **Customizable Shortcut Profiles**: Instant screen lock, display sleep, **~1 ms CoreAudio mute/restore**, hide selected installed apps, activate a work app, run Apple Shortcuts or shell commands.
 - **Passive Markdown Check-In & Reminders**: Append customizable timestamped entries to local Markdown / Obsidian notes with missed-rule notifications and optional Webhooks.
