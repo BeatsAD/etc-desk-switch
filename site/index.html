@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETC 桌面开关 · 改造指南</title>
+  <meta name="description" content="把闲置报废的旧 ETC 0 硬件成本改造成原生 macOS 桌面物理开关与无感打卡器（附 Windows 适配方案与国内镜像源切换）。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Minimal 52px Sticky Header -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">E</span>
+        <span>ETC 桌面开关</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">原理</a>
+        <a href="#guide">三步改造</a>
+        <a href="#gallery">真实界面</a>
+        <a href="#ideas">更多玩法</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="mirrorSelect" class="mirror-select" aria-label="选择镜像源">
+          <option value="ghproxy">gh-proxy 镜像</option>
+          <option value="ghfast">ghfast 镜像</option>
+          <option value="jsdelivr">jsDelivr</option>
+          <option value="github">GitHub 直连</option>
+          <option value="custom">自定义前缀…</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换亮暗主题" title="切换亮暗主题">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a href="#guide" class="btn-pill-sm">获取</a>
+      </div>
+    </div>
+
+    <!-- Custom Mirror Prefix Input -->
+    <div id="customMirrorBar" class="custom-mirror-bar hidden">
+      <div class="container custom-mirror-inner">
+        <span class="custom-mirror-label">自定义镜像前缀：</span>
+        <input id="customMirrorInput" class="custom-mirror-input" type="text" placeholder="例如 https://your-mirror.example.com/" />
+        <button id="applyCustomMirrorBtn" class="btn-apply" type="button">应用</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compliance Ribbon (Directly Below Navigation Bar) -->
+  <div role="alert" class="compliance-ribbon">
+    <div class="container compliance-inner">
+      <span class="compliance-tag">合规声明</span>
+      <span class="compliance-strong">严禁非法改造 ETC、篡改数据或逃避高速公路收费</span>
+      <span class="compliance-sep">·</span>
+      <span class="compliance-sub">本项目仅用于个人闲置设备技术学习与交流</span>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+
+    <!-- Screen 1: Hero + Real Visual / Interactive Toggle -->
+    <section class="hero">
+      <p class="eyebrow">开源硬件复用 · 0 元成本</p>
+      <h1 class="hero-title">
+        一块旧 ETC。<br />
+        你的桌面新开关。
+      </h1>
+      <p class="hero-subtitle">
+        免拆免焊。双击侧键，一键锁屏、1ms 静音、自动打卡。
+      </p>
+      <div class="hero-ctas">
+        <a href="#guide" class="btn-primary">三步上手</a>
+        <a id="heroDownloadLink" href="#guide" class="link-arrow">镜像下载 ›</a>
+      </div>
+
+      <div class="stage-switch-wrap">
+        <div class="segment" role="tablist" aria-label="主视觉切换">
+          <button type="button" data-hero-tab="visual" class="segment-btn hero-tab active">成品视觉</button>
+          <button type="button" data-hero-tab="interactive" class="segment-btn hero-tab">交互演示</button>
+        </div>
+      </div>
+
+      <div id="heroVisualPane" class="hero-visual fade-in">
+        <img src="./assets/hero-banner.jpg" alt="ETC 桌面开关横版成品主视觉" data-zoom-caption="ETC 桌面开关 · 横版成品主视觉" class="zoomable" />
+      </div>
+
+      <div id="heroInteractivePane" class="hero-interactive hidden fade-in">
+        <div class="sim-grid">
+          <div class="sim-left">
+            <button id="stageEtcBtn" type="button" class="etc-button">
+              <div class="solar-bar"><span></span><span></span><span></span><span></span></div>
+              <div class="etc-face">
+                <span class="etc-wordmark">ETC</span>
+                <span class="led-wrap">
+                  <span id="stagePulse" class="pulse-ring hidden"></span>
+                  <span id="stageLed" class="led-dot"></span>
+                </span>
+              </div>
+              <span class="etc-hint">轻点两次模拟双击侧键</span>
+            </button>
+            <label class="tamper-toggle">
+              <input id="stageTamper" type="checkbox" checked />
+              <span>背面防拆键已压紧</span>
+            </label>
+          </div>
+
+          <div class="sim-beam">
+            <svg viewBox="0 0 80 24" aria-hidden="true">
+              <path id="stageBeam" d="M 4 12 L 72 12" stroke="var(--border)" stroke-width="2" stroke-linecap="round" />
+              <path id="stageArrow" d="M 65 6 L 74 12 L 65 18" fill="none" stroke="var(--border)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="stageBeamLabel" class="sim-beam-label">BLE</span>
+          </div>
+
+          <div class="mac-sim-card">
+            <div class="mac-sim-top">
+              <span class="mac-sim-name">
+                <span class="dot-success"></span>
+                <span>GV_BT_WX</span>
+              </span>
+              <span id="stageRssi" class="mac-sim-rssi">监听中</span>
+            </div>
+            <div class="mac-sim-result">
+              <div id="stageResultTitle" class="mac-sim-title">随时待命。</div>
+              <p id="stageResultSub" class="mac-sim-sub">双击左侧 ETC 按钮查看响应</p>
+            </div>
+            <div class="sim-mode-seg">
+              <button type="button" data-stage-mode="shortcut" class="segment-btn stage-mode-btn">快捷键</button>
+              <button type="button" data-stage-mode="smart" class="segment-btn stage-mode-btn active">智能</button>
+              <button type="button" data-stage-mode="checkin" class="segment-btn stage-mode-btn">打卡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Bento Grid -->
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2 class="section-title">简单到不像改造。</h2>
+        <p class="section-sub">只旁听蓝牙广播，把废旧硬件变成顺手效率。</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card span-7 bento-radio">
+          <div>
+            <span class="bento-tag tag-primary">不破解 · 不刷机</span>
+            <h3 class="bento-h3">只旁听，不干预。</h3>
+            <p class="bento-p">电脑静默捕获唤醒广播，无需配对，自动防抖。</p>
+            <div class="chip-flow">
+              <span class="mini-chip">双击侧键</span>
+              <span style="color:var(--muted)">→</span>
+              <span class="mini-chip" style="font-family:ui-monospace,monospace">30s 广播</span>
+            </div>
+          </div>
+          <div class="bento-shot-wrap">
+            <img src="./assets/ui-popover-dark.png" alt="ETC 桌面开关菜单栏真实界面" data-zoom-caption="菜单栏主面板 · 3 模式满宽与融合控制卡片" class="bento-shot-popover zoomable" />
+          </div>
+        </div>
+
+        <div class="bento-card span-5 bento-metric">
+          <span class="bento-tag tag-success">原生底层直调</span>
+          <div>
+            <div class="metric-num">1<span class="metric-unit">ms</span></div>
+            <p class="bento-p">CoreAudio 瞬时静音与系统锁屏，告别脚本卡顿。</p>
+          </div>
+        </div>
+
+        <div class="bento-card span-5">
+          <span class="bento-tag tag-accent">多方案自由组合</span>
+          <h3 class="bento-h3">一键三用。</h3>
+          <div class="bento-shot-crop">
+            <img src="./assets/ui-settings-shortcut.png" alt="快捷键多方案设置界面" data-zoom-caption="快捷键设置 · 锁屏 / 静音 / 读取本机应用隐藏" class="zoomable" />
+          </div>
+        </div>
+
+        <div class="bento-card span-7 bento-mirror">
+          <div class="mirror-top">
+            <div>
+              <span class="bento-tag tag-primary">镜像源加速</span>
+              <h3 class="bento-h3">国内下载，即刻拉取。</h3>
+            </div>
+            <div class="mirror-pills">
+              <button type="button" data-mirror-pill="ghproxy" class="mirror-pill active">gh-proxy</button>
+              <button type="button" data-mirror-pill="ghfast" class="mirror-pill">ghfast</button>
+              <button type="button" data-mirror-pill="jsdelivr" class="mirror-pill">jsDelivr</button>
+              <button type="button" data-mirror-pill="github" class="mirror-pill">GitHub</button>
+            </div>
+          </div>
+          <div class="code-bar">
+            <code id="bentoCloneCmd"></code>
+            <button id="bentoCopyBtn" type="button" class="btn-copy-link">复制</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Single-Focus 3-Step Guide -->
+    <section id="guide" class="section">
+      <div class="section-head">
+        <h2 class="section-title">只需三步。</h2>
+        <div style="margin-top:18px; display:flex; justify-content:center;">
+          <div class="segment">
+            <button type="button" data-os="mac" class="segment-btn os-btn active">macOS</button>
+            <button type="button" data-os="win" class="segment-btn os-btn">Windows</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-tabs" role="tablist" aria-label="改造步骤">
+        <button type="button" data-step="1" class="step-tab active"><span class="step-num">01</span>唤醒与静音</button>
+        <button type="button" data-step="2" class="step-tab"><span class="step-num">02</span>镜像获取</button>
+        <button type="button" data-step="3" class="step-tab"><span class="step-num">03</span>绑定开用</button>
+      </div>
+
+      <div id="stepShowcase" class="step-showcase fade-in"></div>
+    </section>
+
+    <!-- Screen 4: Clean 2x2 Real macOS UI Gallery -->
+    <section id="gallery" class="section">
+      <div class="section-head">
+        <h2 class="section-title">为 macOS 原生打磨。</h2>
+        <p class="section-sub">点击任意截图可放大查看细节。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="gallery-stage">
+            <img src="./assets/ui-popover-dark.png" alt="菜单栏主面板" data-zoom-caption="菜单栏主面板 · 3 模式满宽与融合快捷键卡片" class="zoomable" />
+          </div>
+          <figcaption class="gallery-cap">菜单栏主面板 · 快捷切换与动态折叠</figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <div class="gallery-stage">
+            <img src="./assets/ui-settings-shortcut.png" alt="快捷键多方案设置" data-zoom-caption="快捷键多方案设置 · 锁屏 / 静音 / 隐藏本机应用" class="zoomable" />
+          </div>
+          <figcaption class="gallery-cap">快捷键设置 · 读取本机应用自由隐藏</figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <div class="gallery-stage">
+            <img src="./assets/ui-settings-note.png" alt="Markdown 打卡设置" data-zoom-caption="Markdown 打卡与模板设置 · 自定义写入路径与格式" class="zoomable" />
+          </div>
+          <figcaption class="gallery-cap">Markdown 打卡 · 自定义格式写入 Obsidian</figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <div class="gallery-stage">
+            <img src="./assets/ui-settings-reminder.png" alt="打卡规则与漏卡提醒" data-zoom-caption="打卡规则与漏卡提醒 · 系统通知与 Webhook 推送" class="zoomable" />
+          </div>
+          <figcaption class="gallery-cap">规则与提醒 · 超时自动推送通知 / Webhook</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Screen 5: 3 Minimal Expansion Cards -->
+    <section id="ideas" class="section">
+      <div class="section-head">
+        <h2 class="section-title">不止锁屏。</h2>
+        <p class="section-sub">基于同一套蓝牙信号，玩法远不止一种。</p>
+      </div>
+
+      <div class="ideas-grid">
+        <div class="idea-card">
+          <div class="idea-icon" style="color:var(--primary)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" y1="20" x2="12.01" y2="20" />
+            </svg>
+          </div>
+          <h3 class="idea-title">零改板联动</h3>
+          <p class="idea-desc">控制智能台灯、番茄钟，或给高危脚本加物理确认键。</p>
+        </div>
+
+        <div class="idea-card">
+          <div class="idea-icon" style="color:var(--success)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <line x1="7" y1="9" x2="13" y2="9" />
+              <line x1="7" y1="14" x2="17" y2="14" />
+            </svg>
+          </div>
+          <h3 class="idea-title">只读状态核验</h3>
+          <p class="idea-desc">利用防拆状态与电量信息，做极客状态卡或防挪动检查。</p>
+        </div>
+
+        <div class="idea-card">
+          <div class="idea-icon" style="color:var(--accent)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="7" width="10" height="10" rx="2" />
+              <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
+            </svg>
+          </div>
+          <h3 class="idea-title">20 元借壳换芯</h3>
+          <p class="idea-desc">换入 ESP32-C3 / XIAO，升级标准蓝牙键盘与移动告警。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://github.com/BeatsAD/etc-desk-switch" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/BeatsAD/etc-desk-switch/blob/main/docs/site-mirror-deploy.md" target="_blank" rel="noopener noreferrer">镜像部署说明</a>
+        <a href="https://github.com/BeatsAD/etc-desk-switch/blob/main/docs/windows-porting-guide.md" target="_blank" rel="noopener noreferrer">Windows 适配</a>
+        <a href="https://github.com/BeatsAD/etc-desk-switch/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+      <span>严禁非法改造 ETC 或逃避收费 · 仅限技术学习交流</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">已复制</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

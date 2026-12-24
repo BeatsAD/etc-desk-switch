@@ -3,10 +3,11 @@
 **Turn a retired car ETC (Electronic Toll Collection) OBU into a zero-cost physical desktop shortcut button & passive Markdown check-in trigger for macOS — no soldering, no reflashing.**
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2013%2B%20%7C%20Windows%2010%2F11%20(guide)-0A84FF?style=flat-square)](#platform-support)
+[![Site](https://img.shields.io/badge/guide%20site-GitHub%20Pages%20%2B%20Mirrors-30D158?style=flat-square)](https://beatsad.github.io/etc-desk-switch/)
 [![Stack](https://img.shields.io/badge/macOS-SwiftUI%20%7C%20CoreBluetooth%20%7C%20CoreAudio-2EA043?style=flat-square)](#macos-app-etc-desk-switch)
 [![License](https://img.shields.io/badge/license-MIT-6E7681?style=flat-square)](LICENSE)
 
-[简体中文](README.md) · [English](README_EN.md)
+[Interactive Guide Site (with Mirrors)](https://beatsad.github.io/etc-desk-switch/) · [简体中文](README.md) · [English](README_EN.md)
 
 > [!CAUTION]
 > **Legal & Compliance Notice**
@@ -104,6 +105,7 @@ make build && make test && make run
 - **Windows 10/11 Porting Guide (WinRT / Win32 / WASAPI)**: [`docs/windows-porting-guide.md`](docs/windows-porting-guide.md) & [`platforms/windows/`](platforms/windows/)
 - **11 Creative Project Ideas**: [`docs/creative-ideas.md`](docs/creative-ideas.md)
 - **Buzzer Silencing & ESP32-C3 / XIAO nRF52840 Shell-Swap Guide**: [`docs/hardware-mod-guide.md`](docs/hardware-mod-guide.md)
+- **Static Site & Mirror Hosting Guide**: [`docs/site-mirror-deploy.md`](docs/site-mirror-deploy.md) (`site/`)
 
 ## License
 

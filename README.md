@@ -3,10 +3,11 @@
 **把车上拆下来报废的闲置 ETC，0 硬件成本改造成原生 macOS 桌面物理快捷键与无感打卡器。**
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2013%2B%20%7C%20Windows%2010%2F11%20(guide)-0A84FF?style=flat-square)](#跨平台支持)
+[![Site](https://img.shields.io/badge/guide%20site-GitHub%20Pages%20%2B%20Mirrors-30D158?style=flat-square)](https://beatsad.github.io/etc-desk-switch/)
 [![Stack](https://img.shields.io/badge/macOS-SwiftUI%20%7C%20CoreBluetooth%20%7C%20CoreAudio-2EA043?style=flat-square)](#二原生-macos-成品etc-桌面开关)
 [![License](https://img.shields.io/badge/license-MIT-6E7681?style=flat-square)](LICENSE)
 
-[简体中文](README.md) · [English](README_EN.md)
+[在线改造指南网站（支持镜像源切换）](https://beatsad.github.io/etc-desk-switch/) · [简体中文](README.md) · [English](README_EN.md)
 
 > [!CAUTION]
 > **合规与法律免责声明（请务必阅读）**
@@ -169,6 +170,7 @@ make run       # 启动菜单栏应用
 | [`docs/windows-porting-guide.md`](docs/windows-porting-guide.md) | Windows 10/11 完整适配方案（WinRT 蓝牙、Win32 锁屏、WASAPI 静音、安全隐藏窗口与避坑） |
 | [`docs/creative-ideas.md`](docs/creative-ideas.md) | 基于读取状态可延伸开发的 11 个趣味项目脑洞 |
 | [`docs/hardware-mod-guide.md`](docs/hardware-mod-guide.md) | 蜂鸣器物理静音方法（含防短路提醒）与 ESP32-C3 / XIAO 借壳换芯清单 |
+| [`docs/site-mirror-deploy.md`](docs/site-mirror-deploy.md) | 纯静态改造指南网站 `site/` 与国内高速镜像部署说明（GitHub Pages / EdgeOne / Cloudflare） |
 | [`app/ETCDeskSwitch/AGENTS.md`](app/ETCDeskSwitch/AGENTS.md) | macOS 主应用模块化结构、CLI 契约与无障碍标识符 |
 
 ---
